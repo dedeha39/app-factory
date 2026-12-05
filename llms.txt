@@ -1,0 +1,41 @@
+# App Factory
+
+> App Factory is an open-source, 19-skill AI agent engineering kit for Google Antigravity, Claude Code, Codex, and Cursor that guides an application from rough idea to store-ready release with strict verification gates, repository memory, and creative freedom.
+
+## Core Documentation
+
+- [README.md](README.md): Overview, pipeline phases, installation (`npx skills` and `install.ps1`), comparison table, and FAQ
+- [GUIDE.md](GUIDE.md): Plain-language explanation of why each gate and skill exists
+- [AGENTIC.md](skills/app-factory/references/AGENTIC.md): Execution modes (Solo/Orchestrator, two independent reviewers, `/swarm` parallel teams)
+
+## Skills (`skills/`)
+
+- [app-factory](skills/app-factory/SKILL.md): Master pipeline orchestrator (Phase 0 to Phase 10, Hard Lines vs. Creative Freedom)
+- [af-advisor](skills/af-advisor/SKILL.md): Technical lead communication, zero-guess evidence labeling (`seen`/`tested`/`read`), assumptions tracking
+- [af-project-brain](skills/af-project-brain/SKILL.md): Persistent repository memory layout (`AGENTS.md`, `journal/`, `decisions/`, `bugs/`, `plan/`, `spec/`)
+- [af-session-close](skills/af-session-close/SKILL.md): End-of-session memory hygiene, privacy guard verification, and board refresh
+- [af-idea-to-spec](skills/af-idea-to-spec/SKILL.md): Product specification, hard MVP cut, 1-evening market check, Phase 1.5 spike trigger
+- [af-monetization](skills/af-monetization/SKILL.md): Pricing models, anti-subscription-fatigue hybrids, server entitlements, unit economics
+- [af-architecture](skills/af-architecture/SKILL.md): Stack selection, enforced layer/import-cycle tests, CI from commit one
+- [af-data](skills/af-data/SKILL.md): Schema, forward-only migrations, sync/backup/restore drills, data maps, TTL policies
+- [af-design](skills/af-design/SKILL.md): Visual direction, design tokens, component kit, motion rules, `.dc.html` rendering
+- [af-backend](skills/af-backend/SKILL.md): Auth, schema validation, non-resettable quotas, idempotency, instance caps, safe logging
+- [af-ai-features](skills/af-ai-features/SKILL.md): Structured outputs, app-side gates, on-device AI, indirect prompt-injection defense, golden evals, measured prompt caching
+- [af-frontend](skills/af-frontend/SKILL.md): Complete screen states, accessibility, i18n, browser/emulator overflow verification
+- [af-testing](skills/af-testing/SKILL.md): Unit, property, guard, architecture, emulator/RLS, Playwright E2E, TDD, bug regression tests
+- [af-security-privacy](skills/af-security-privacy/SKILL.md): Secrets, access rules, quota abuse prevention, CSP/CORS/CSRF, license & policy parity
+- [af-performance-cost](skills/af-performance-cost/SKILL.md): Release-build measurements, cold start, frame jank, memory, bundle size, AI cost estimation
+- [af-audit](skills/af-audit/SKILL.md): Full pre-release inspection checklist and two-round remediation workflow
+- [af-release](skills/af-release/SKILL.md): Signed builds, closed testing tracks, release smoke tests, rollout verification
+- [af-growth](skills/af-growth/SKILL.md): First-hundred-users channels, ASO/store listings, activation, 5 core metrics, privacy-safe analytics
+- [af-operations](skills/af-operations/SKILL.md): Post-release routine, budget/error alerts, kill switches, incident playbooks, backups
+
+## Agent Roles & Tools
+
+- [agents/](agents/af-builder.md): Six cold-start role briefs (`af-builder`, `af-code-reviewer`, `af-design-reviewer`, `af-security-reviewer`, `af-performance-reviewer`, `af-release-checker`)
+- [tools/design-render.js](tools/design-render.js): Renders `.dc.html` design specs into static HTML for side-by-side browser inspection
+- [tools/project-brain-board.js](tools/project-brain-board.js): Zero-dependency local HTML dashboard generator for Project Brain repositories
+
+## Companion Standalone Memory Kit
+
+- [dedeha39/project-brain-skill](https://github.com/dedeha39/project-brain-skill): App-independent `project-brain` + `session-close` skills for non-app repositories

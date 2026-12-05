@@ -36,6 +36,6 @@
 - [tools/design-render.js](tools/design-render.js): Renders `.dc.html` design specs into static HTML for side-by-side browser inspection
 - [tools/project-brain-board.js](tools/project-brain-board.js): Zero-dependency local HTML dashboard generator for Project Brain repositories
 
-## Companion Standalone Memory Kit
+## Companion Standalone Skills Monorepo
 
-- [dedeha39/project-brain-skill](https://github.com/dedeha39/project-brain-skill): App-independent `project-brain` + `session-close` skills for non-app repositories
+- [dedeha39/skills](https://github.com/dedeha39/skills): App-independent `project-brain`, `session-close`, and live `usage-report` skills for Claude Code, Antigravity, and Codex

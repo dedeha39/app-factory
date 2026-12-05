@@ -7,7 +7,7 @@
 [![Agents: 6 Roles](https://img.shields.io/badge/Reviewer%20Roles-6-111111?style=flat-square)](agents/af-builder.md)
 [![Works with](https://img.shields.io/badge/Works%20with-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex-111111?style=flat-square)](llms.txt)
 
-> **Only want the repository memory system for non-app projects** (APIs, data pipelines, libraries, research)? Use the standalone, app-independent companion repo: **[dedeha39/project-brain-skill](https://github.com/dedeha39/project-brain-skill)**.
+> **Only want the repository memory system (`project-brain`, `session-close`) or live AI usage dashboard (`usage-report`)?** Use the unified standalone companion repo: **[dedeha39/skills](https://github.com/dedeha39/skills)**.
 
 | Document | Purpose |
 |---|---|
@@ -144,7 +144,7 @@ node scripts/project-brain-board.js --out .local/project-brain-board.html
 No. While its deepest release-store checklists target Expo/React Native mobile apps, `af-architecture` includes concrete stack rules for web apps (Next.js/Vite + Playwright + CSP/CORS/CSRF), Supabase/Postgres RLS, and Python/FastAPI services.
 
 **Can I use the Project Brain memory system without App Factory?**
-Yes. Use [dedeha39/project-brain-skill](https://github.com/dedeha39/project-brain-skill), which extracts the app-independent memory layout, `session-close` checklist, privacy guard, and local HTML board for any codebase.
+Yes. Use [dedeha39/skills](https://github.com/dedeha39/skills) (`--skill project-brain --skill session-close`), which extracts the app-independent memory layout, `session-close` checklist, privacy guard, and local HTML board for any codebase.
 
 **How does it prevent AI agents from hallucinating test results?**
 `af-advisor` and `af-session-close` enforce strict evidence labels (`seen`, `tested`, `read`), require real command outputs in `docs/journal/`, track unverified assumptions in `STATUS.md`, and gate releases with two independent cold reviewers.

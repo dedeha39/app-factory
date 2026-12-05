@@ -25,4 +25,4 @@ Never end a working stretch leaving knowledge only in chat history. Run this che
    - Commit clean themed pieces (never `--no-verify`).
 7. **Optional visual refresh & handoff:**
    - If `scripts/project-brain-board.js` is present, regenerate the local board when useful (`node scripts/project-brain-board.js --out .local/project-brain-board.html`).
-   - If handing off to a new chat or model, run `handoff` so the next thread starts cold without friction.
+   - Keep full handoffs in `docs/plan/HANDOFF-YYYY-MM-DD.md` (single source of truth) and append a concise 2–3 line `## Handoff` pointer at the bottom of `docs/journal/YYYY-MM-DD.md` (linking the handoff file and immediate next gate, without duplicating the whole handoff).

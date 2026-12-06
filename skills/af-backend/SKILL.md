@@ -12,12 +12,13 @@ cost, latency, an attack surface and a thing that can be down.
 
 1. **Who is calling?** Verify the identity on the server (token), and whatever else the feature assumes (verified
    e-mail, entitlement). Never trust an id sent in the body.
-2. **Validate the input with a schema and hard limits**: types, lengths, array sizes, enum values, total size.
-   Reject before spending anything. Unknown fields are refused.
+2. **Validate the input with a schema and hard limits**: types, lengths, array sizes, enum values, total size,
+   MIME type, and provider configuration. Reject before spending anything or deducting quota. Unknown fields are refused.
 3. **Quota before work.** Count the use in a transaction, refuse when the allowance is gone, and return what is
    left so the app can show it. Key the quota by a stable identity (see `af-data`), not only by account id.
-4. **Give the use back when the user got nothing**: provider down, answer unusable, refusal. Otherwise three
-   failures eat a week's allowance.
+4. **Give the use back only when transport failed**: refund spent quota strictly on transport/5xx errors or provider
+   outages so failures do not eat a week's allowance. For paid AI/LLM proxies, do **not** refund after receiving model
+   output on `422` content, PII, or arithmetic rejections — otherwise attackers can drain API spend indefinitely.
 5. **Idempotency for anything triggered from outside** (payment and ad callbacks, webhooks): record the event id in
    the same transaction that grants the benefit; a repeat is a no-op. Verify the caller's signature first.
 6. **Errors are typed and small.** The app maps a code to a translated sentence; the server never sends a stack
@@ -36,7 +37,10 @@ cost, latency, an attack surface and a thing that can be down.
 - Third-party sign-in: one account per person, linked across providers by verified e-mail, tested for "signed up
   with one, came back with another".
 - Sessions survive an app restart and expire sensibly; signing out clears local caches of server data.
-- Deleting the account is in the app, asks once, says what goes, and really removes it (see `af-data`).
+- Deleting the account is in the app, asks once, says what goes, and really removes it (see `af-data`). Enforce
+  recent auth (`auth_time`), revoke active web sessions and pending QR challenges first, treat 404 or transient
+  billing API errors as non-fatal warnings so Auth and DB erasure always finish, store database TTL `expireAt` fields
+  as native Timestamp/`Date`, and keep hashed e-mail quota counters until natural expiry.
 - The sender name and texts of system e-mails carry the product's name and the user's language.
 
 ## Environments
@@ -79,6 +83,18 @@ in a console, so the two environments cannot drift apart unnoticed.
 The site that hosts the privacy policy is part of the product: security headers (`nosniff`, frame denial, a short
 referrer, a permissions policy), a real first page (stores and ad networks open the root), a not-found page, the
 account-deletion page the stores ask for, and `app-ads.txt` if the app shows ads.
+
+## Hardening patterns
+
+- **App Check monitor-first:** deploy with `APP_CHECK_ENFORCE=0` logging `{ fn, state, enforced }` (zero PII), and
+  switch to `1` only once telemetry shows ~100% `ok`. Exclude external webhooks that cannot carry app attestation.
+- **Ad SSV & external webhooks:** reject test ad units outside the emulator, require reward amount >= 1, deduplicate
+  outbound verifier-key fetches, preserve last-known-good keys on empty or failed refreshes, add negative-cache
+  backoff on cold remote-config failures, and return `200` + a structured alert log on permanent 4xx lookups vs `500`
+  on transient failures.
+- **Atomic backup & UTF-8 chunks:** write the new payload blob first, swap the metadata pointer transactionally
+  (rolling back the orphan blob on failure), and delete the old blob last. Measure DB/document chunk sizes strictly
+  in UTF-8 bytes, never UTF-16 `.length` code units.
 
 ## Gate
 

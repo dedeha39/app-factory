@@ -24,11 +24,18 @@ reading your privacy policy next to your code.
   Test on the emulator or local Postgres: own data allowed, another user's refused, anonymous refused, unknown collection refused, oversized
   document refused, server-only fields refused.
 - **Web security (when shipping web/PWA):** enforce strict Content-Security-Policy (CSP), explicit CORS origin allowlist (never `*` with credentials), CSRF protection / `SameSite=Lax|Strict` `HttpOnly` cookies, and sanitized HTML rendering.
+- **Cross-device QR / browser handoff:** store only `sha256` digests of poll secrets and session tokens, enforce
+  atomic `pending -> approved -> consumed` transitions without writing to the database on read polls, authenticate
+  browser sessions via `HttpOnly; Secure; SameSite=Strict` cookies with a dedicated cookie sign-out route (never
+  reuse App-Check-gated mobile callables), and reject weak `Math.random()` token fallbacks.
 - **Indirect prompt injection (AI apps reading external files/URLs):** treat OCR text, PDFs, receipts, and web pages as untrusted input; verify the app-side schema/citation gate rejects injected instructions.
 - Server functions re-check everything; rules protect the database, not the functions.
 - App attestation (Play Integrity / App Attest via the platform's app-check feature) on callable functions and the
   database once the store signing fingerprints exist; until then note the gap: a signed-in user can script writes.
 - Entitlements (paid plan, free uses) are written only by the server or the owner's console.
+- **BaaS direct-write lock:** when backend endpoints enforce server-side invariants (quotas, entitlements, backup
+  revisions, shared-space ownership, roles, or split sums), lock client database rules to read-only on those paths so
+  users cannot bypass server checks via raw client SDK writes.
 
 ## Abuse
 
@@ -48,6 +55,8 @@ For every free or limited thing ask: **how would I get it twice?**
 - The framework's automatic route list or debug menu: replaced or removed in release.
 - Source maps, debug flags, verbose logging: off in release.
 - Deep links: every route can be opened by anyone with the scheme; each must be safe with any parameter.
+- Sensitive auth values (e.g. e-mail carried between Sign-In and Password Reset screens): pass via a single-use
+  in-memory handoff, never URL route params that leak into navigation history or logs.
 
 ## Dependencies
 

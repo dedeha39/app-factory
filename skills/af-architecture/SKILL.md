@@ -57,10 +57,11 @@ app-state/   the few React contexts the whole app shares.
 Allowed imports go one way: `app → features → db → engine`; `ui` and `i18n` are leaves anyone above may use.
 A feature may use another feature's model, never its screen. Screens do not call the database layer directly.
 
-**Enforce it with a test**, not with good intentions: a test that walks `src/`, resolves every import, and fails
-with the offending file and line. Add a second test that fails on **import cycles** (type-only imports do not
-count). When legacy code breaks a rule, freeze the list of offenders in the test so no new one can join, and shrink
-it over time.
+**Enforce it with an AST architecture test**, not with good intentions: a test that walks `src/`, parses static
+`import`, `require()`, and dynamic `import()`, and fails with the offending file and line — including strict UI view
+(`*.tsx`) isolation so UI files never import `db/` directly (projected `ScreenData` only). Add a second test that
+fails on **import cycles** (type-only imports do not count). When legacy code breaks a rule, freeze the list of
+offenders in the test so no new one can join, and shrink it over time.
 
 ## Rules that keep it healthy
 
@@ -72,6 +73,8 @@ it over time.
 - **No hard-coded user-visible strings**; every string goes through the translation layer from the first screen.
 - **Hooks before any early return** in a component. A hook after `if (!thing) return …` crashes the day the thing
   is deleted while the screen is open. The linter must run this rule as an error.
+- **Stable contexts and timers:** wrap shared React Context values in `useMemo`, and keep timer effect callbacks in
+  refs so parent re-renders never reset active countdowns.
 - **Developer-only screens are gated in the route itself** (`__DEV__ ? <Tool /> : <Missing />`), not just hidden
   from a menu; a deep link reaches any route.
 - **A not-found route and a "missing" component exist from day one.**

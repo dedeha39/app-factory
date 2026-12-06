@@ -41,9 +41,14 @@ A guard test reads source text and asserts a project rule. Write one whenever a 
 
 - Every screen that can be opened with an id shows the missing view (no top-level `return null`).
 - Every developer route is gated for release builds.
-- A value shown in the app equals the server's constant.
+- Root `ErrorBoundary` guard: renders a localized retry view and never exposes raw `error.message`.
+- Translation key parity across all locales, plus zero hardcoded raw color literals (`#HEX`/`rgb()`) or secrets in UI screens.
+- Cross-boundary config/constant parity: client constants equal server defaults.
+- Dependency & permission manifest creep guard: no server Admin SDKs or banned trackers in mobile bundles,
+  `allowBackup: false`, and unapproved OS permissions are blocked.
 - A sentence that carries a safety limit is present in the prompt.
 - A screen never starts a paid call from an effect.
+- Early **2-year scale CPU & RAM benchmark** (`two-years.perf.test`) before schema and queries lock in.
 
 Include a self-check so the guard cannot rot silently: assert it scanned at least N files or found at least N
 matches. A guard that scans nothing passes forever.

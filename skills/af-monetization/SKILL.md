@@ -42,18 +42,24 @@ Every word is a promise the code must keep.
 ## Building it
 
 - **Use the stores' own billing** for digital goods, through a maintained billing library or service. Rolling your
-  own receipt handling is a long road of edge cases.
+  own receipt handling is a long road of edge cases. Key third-party billing SDKs (e.g. RevenueCat) by opaque auth
+  UID, never e-mail, and reject `test_*` keys in release builds cleanly.
 - **The entitlement lives on the server** (or in the billing service) and the app asks for it. The app caches the
   answer so a paying user is never locked out offline; the cache has an expiry.
 - **Server-side features check the entitlement on the server**, every call. Hiding a button is not access control.
 - **Restore purchases** is a visible button; a reinstall or a new phone must get the plan back.
 - Handle every state: trial, active, in grace period after a failed payment, paused, cancelled but still paid until
   a date, expired, refunded. Each has a sentence the user sees.
+- **Platform billing edges:** iOS-only native manage-subscription sheets reject on Android — route Android directly
+  to the Play Store subscription URL with `sku` and `package`. For paused subscriptions, read the resume date
+  (`auto_resume_date`) rather than reporting "no purchase found".
 - Billing failures are a large share of cancellations on some stores: use the store's grace period and tell the
   user plainly, once, that the payment failed.
 - A free trial says when it ends and what it will cost, and the reminder before it converts is on by default.
 - Until store billing exists, a paid plan can be granted by hand (a server-side record keyed by the account's
-  identifier, written only by the owner). Remove that record when the account is deleted.
+  identifier, written only by the owner). Protect manual/console-granted entitlements (`manualUntil`) so a subsequent
+  store purchase + refund never truncates an existing manual grant, rate-limit per-user entitlement sync (`proSync`
+  cooldown, bypassed only on an explicit manual Restore), and remove the record when the account is deleted.
 
 ## Free tiers that cannot be drained
 

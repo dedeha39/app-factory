@@ -46,6 +46,17 @@ throttled phone profile. Pipelines and APIs: duration and cost per run or per re
   screen), never in the middle of an input flow, and measure with and without.
 - **Start-up weight**: every language file, every screen and every font loaded before the first frame.
 
+## Database and query discipline
+
+- **Full-history SQL aggregates vs truncated display windows:** never derive lifetime account balances, net worth, or
+  counters from `LIMIT 200` UI feed queries — compute aggregates directly in SQL.
+- **Scoped cycle rollups:** bound monthly or periodic budgets strictly to the active cycle and descendant category
+  subtree.
+- **No N+1 loops or correlated subqueries:** replace per-row queries and correlated subqueries with batched `IN (...)`
+  queries, and index all foreign-key join columns.
+- **Chronological FTS rebuilds:** on backup restore, rebuild full-text search indexes chronologically
+  (`ORDER BY occurred_at ASC`) so bounded recency fallbacks keep the newest items searchable.
+
 ## Battery
 
 A screen left open should cost almost nothing. Check idle frames, wake locks (keep-awake only while a workout or
